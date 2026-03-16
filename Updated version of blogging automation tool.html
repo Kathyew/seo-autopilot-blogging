@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SEO Autopilot — A-to-Z Blogging Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b14;
+  --bg2:#0d1120;
+  --bg3:#111828;
+  --bg4:#161f30;
+  --bg5:#1c2840;
+  --border:#1e2d47;
+  --border2:#2a3d5c;
+  --t1:#f0f4ff;
+  --t2:#8ba0c4;
+  --t3:#4a5f80;
+  --t4:#2a3a54;
+  --acc:#4f8ef7;
+  --acc2:#3a7af5;
+  --acc-g:rgba(79,142,247,0.12);
+  --green:#10d06e;
+  --green-g:rgba(16,208,110,0.1);
+  --amber:#f5a623;
+  --amber-g:rgba(245,166,35,0.1);
+  --red:#f75555;
+  --red-g:rgba(247,85,85,0.1);
+  --purple:#a78bfa;
+  --purple-g:rgba(167,139,250,0.1);
+  --cyan:#22d3ee;
+  --font:'DM Sans',sans-serif;
+  --font-head:'Syne',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:10px;
+  --r2:14px;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);display:flex}
+
+/* ══ SIDEBAR ══════════════════════════════════════════ */
+.sidebar{width:240px;min-width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto}
+.logo-area{padding:22px 18px 18px;border-bottom:1px solid var(--border)}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#4f8ef7,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 20px rgba(79,142,247,0.3)}
+.logo-name{font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--t1);letter-spacing:-0.02em}
+.logo-tag{font-size:10px;color:var(--t3);letter-spacing:0.08em;text-transform:uppercase;margin-top:1px}
+
+.nav-group{padding:16px 0 4px}
+.nav-group-label{font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.12em;padding:0 18px;margin-bottom:6px;font-family:var(--font-head);font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:13px;color:var(--t3);cursor:pointer;transition:all 0.15s;border-left:2px solid transparent;user-select:none;position:relative}
+.nav-item:hover{background:var(--bg4);color:var(--t2)}
+.nav-item.active{background:linear-gradient(90deg,var(--acc-g),transparent);color:var(--acc);border-left-color:var(--acc)}
+.nav-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--acc-g);color:var(--acc);font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;border:1px solid rgba(79,142,247,0.25)}
+.nav-step{margin-left:auto;width:18px;height:18px;background:var(--bg5);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--t3);font-family:var(--font-head);font-weight:600}
+.nav-step.done{background:var(--green-g);border-color:var(--green);color:var(--green)}
+.nav-step.active{background:var(--acc-g);border-color:var(--acc);color:var(--acc)}
+
+.sidebar-footer{margin-top:auto;padding:16px 18px;border-top:1px solid var(--border)}
+.api-indicator{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--t3)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0}
+.dot.on{background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+
+/* ══ MAIN ══════════════════════════════════════════════ */
+.main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.pg-title{font-family:var(--font-head);font-size:17px;font-weight:600;color:var(--t1)}
+.pg-sep{color:var(--t4)}
+.pg-sub{font-size:12px;color:var(--t3)}
+.topbar-right{display:flex;gap:10px;align-items:center}
+.btn{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:var(--r);font-size:12px;font-family:var(--font);cursor:pointer;transition:all 0.15s;font-weight:500;border:none}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--t2)}
+.btn-ghost:hover{background:var(--bg4);border-color:var(--border2);color:var(--t1)}
+.btn-acc{background:var(--acc);color:#fff}
+.btn-acc:hover{background:var(--acc2);transform:translateY(-1px)}
+.workflow-progress{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t3)}
+.wp-step{width:24px;height:4px;border-radius:2px;background:var(--bg5)}
+.wp-step.done{background:var(--green)}
+.wp-step.active{background:var(--acc)}
+
+.content{flex:1;overflow-y:auto;padding:26px 28px}
+.page{display:none;animation:fadeIn 0.2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ COMPONENTS ════════════════════════════════════════ */
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:22px}
+.card-sm{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+
+.section-label{font-family:var(--font-head);font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px}
+
+.form-row{display:grid;gap:14px;margin-bottom:14px}
+.form-row.cols2{grid-template-columns:1fr 1fr}
+.form-row.cols3{grid-template-columns:1fr 1fr 1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:0.06em;font-weight:500}
+.form-input,.form-select,.form-textarea{background:var(--bg4);border:1px solid var(--border);border-radius:8px;color:var(--t1);padding:9px 12px;font-size:13px;font-family:var(--font);outline:none;transition:all 0.15s;width:100%}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-g)}
+.form-input::placeholder{color:var(--t4)}
+.form-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a5f80'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+.form-textarea{resize:vertical;min-height:80px;line-height:1.5}
+
+.run-btn{width:100%;background:linear-gradient(135deg,var(--acc),#6b5ff7);border:none;color:#fff;padding:12px;border-radius:var(--r);font-size:13px;font-family:var(--font-head);font-weight:600;cursor:pointer;transition:all 0.2s;margin-top:8px;letter-spacing:0.02em;position:relative;overflow:hidden}
+.run-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.08),transparent);opacity:0}
+.run-btn:hover:not(:disabled)::after{opacity:1}
+.run-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,142,247,0.3)}
+.run-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* ══ RESULT AREA ═══════════════════════════════════════ */
+.result-area{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:22px;min-height:280px}
+.result-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;gap:12px}
+.result-empty-icon{font-size:40px;opacity:0.2}
+.result-empty-text{font-size:13px;color:var(--t3);text-align:center;max-width:280px;line-height:1.6}
+.loading-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;gap:16px}
+.spinner{width:36px;height:36px;border:2px solid var(--border2);border-top-color:var(--acc);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-msg{font-size:13px;color:var(--t2)}
+.loading-sub{font-size:11px;color:var(--t3)}
+.dot-anim::after{content:'';animation:dotanim 1.5s infinite steps(4)}
+@keyframes dotanim{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}100%{content:''}}
+
+.result-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.result-title{font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--t1)}
+.result-actions{display:flex;gap:8px}
+.icon-btn{background:var(--bg4);border:1px solid var(--border);color:var(--t2);padding:5px 12px;border-radius:7px;font-size:11px;cursor:pointer;font-family:var(--font);transition:all 0.15s}
+.icon-btn:hover{background:var(--bg5);color:var(--t1);border-color:var(--border2)}
+
+/* ══ DATA TABLE ════════════════════════════════════════ */
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{background:var(--bg4);color:var(--t3);padding:8px 12px;text-align:left;font-family:var(--font-head);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border)}
+.data-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--t2);vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--bg4)}
+.data-table .t-main{color:var(--t1);font-weight:500}
+
+/* ══ BADGES ════════════════════════════════════════════ */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;white-space:nowrap}
+.b-green{background:var(--green-g);color:var(--green);border:1px solid rgba(16,208,110,0.2)}
+.b-amber{background:var(--amber-g);color:var(--amber);border:1px solid rgba(245,166,35,0.2)}
+.b-red{background:var(--red-g);color:var(--red);border:1px solid rgba(247,85,85,0.2)}
+.b-blue{background:var(--acc-g);color:var(--acc);border:1px solid rgba(79,142,247,0.2)}
+.b-purple{background:var(--purple-g);color:var(--purple);border:1px solid rgba(167,139,250,0.2)}
+.b-cyan{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.2)}
+.b-gray{background:var(--bg5);color:var(--t3);border:1px solid var(--border)}
+
+/* ══ SCORE METER ═══════════════════════════════════════ */
+.score-bar{background:var(--bg5);border-radius:3px;height:4px;overflow:hidden;margin-top:4px}
+.score-fill{height:4px;border-radius:3px;transition:width 0.6s ease}
+.score-fill.green{background:var(--green)}
+.score-fill.amber{background:var(--amber)}
+.score-fill.red{background:var(--red)}
+
+/* ══ NICHE CARD ════════════════════════════════════════ */
+.niche-card{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;position:relative}
+.niche-card:hover{border-color:var(--acc);background:var(--bg5)}
+.niche-card.selected{border-color:var(--acc);background:linear-gradient(135deg,rgba(79,142,247,0.08),transparent)}
+.niche-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.niche-name{font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--t1)}
+.niche-verdict{font-size:11px;padding:3px 10px;border-radius:5px;font-weight:600}
+.verdict-go{background:var(--green-g);color:var(--green);border:1px solid rgba(16,208,110,0.25)}
+.verdict-maybe{background:var(--amber-g);color:var(--amber);border:1px solid rgba(245,166,35,0.25)}
+.verdict-no{background:var(--red-g);color:var(--red);border:1px solid rgba(247,85,85,0.25)}
+.niche-metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.metric-box{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:8px;text-align:center}
+.metric-val{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--t1)}
+.metric-label{font-size:9px;color:var(--t3);margin-top:2px;text-transform:uppercase;letter-spacing:0.06em}
+.metric-check{font-size:10px;margin-top:3px}
+
+/* ══ KEYWORD CLUSTER ═══════════════════════════════════ */
+.cluster-group{margin-bottom:16px}
+.cluster-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;cursor:pointer}
+.cluster-title{font-family:var(--font-head);font-size:13px;font-weight:600;color:var(--t1)}
+.cluster-count{font-size:10px;color:var(--t3)}
+.cluster-body{padding:4px 0}
+.kw-row{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--border);transition:background 0.1s}
+.kw-row:last-child{border-bottom:none}
+.kw-row:hover{background:var(--bg4)}
+.kw-text{font-size:13px;color:var(--t1);flex:1;margin-right:12px;font-family:var(--mono);font-size:12px}
+.kw-meta{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+/* ══ TOPICAL MAP ═══════════════════════════════════════ */
+.pillar-block{margin-bottom:16px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.pillar-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(90deg,rgba(79,142,247,0.1),transparent);border-bottom:1px solid var(--border);cursor:pointer}
+.pillar-name{font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--acc)}
+.pillar-toggle{font-size:12px;color:var(--t3)}
+.cluster-list{padding:10px 16px;background:var(--bg4)}
+.cluster-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--t2)}
+.cluster-item:last-child{border-bottom:none}
+.cluster-dot{width:5px;height:5px;border-radius:50%;background:var(--t4);flex-shrink:0}
+.aeo-block{padding:10px 16px;background:var(--bg3);border-top:1px solid var(--border)}
+.aeo-q{font-size:11px;color:var(--amber);padding:4px 0;display:flex;align-items:center;gap:6px}
+
+/* ══ ARTICLE OUTPUT ════════════════════════════════════ */
+.article-wrap{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:22px;max-height:520px;overflow-y:auto;line-height:1.8}
+.article-wrap h1{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--t1);margin:0 0 18px;line-height:1.3}
+.article-wrap h2{font-family:var(--font-head);font-size:17px;font-weight:600;color:var(--t1);margin:24px 0 10px;padding-left:12px;border-left:3px solid var(--acc)}
+.article-wrap h3{font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--t2);margin:18px 0 8px}
+.article-wrap p{font-size:13px;color:var(--t2);margin-bottom:12px}
+.article-wrap ul,
+.article-wrap ol{padding-left:20px;margin-bottom:12px}
+.article-wrap li{font-size:13px;color:var(--t2);margin-bottom:5px}
+.article-wrap strong{color:var(--t1)}
+.article-wrap em{color:var(--t2);font-style:italic}
+.article-wrap table{width:100%;border-collapse:collapse;margin:16px 0;font-size:12px}
+.article-wrap th{background:var(--bg5);color:var(--t1);padding:9px 12px;text-align:left;border:1px solid var(--border);font-family:var(--font-head);font-size:11px;text-transform:uppercase;letter-spacing:0.06em}
+.article-wrap td{padding:9px 12px;border:1px solid var(--border);color:var(--t2)}
+.article-wrap blockquote{border-left:3px solid var(--purple);padding-left:14px;color:var(--t3);font-style:italic;margin:12px 0}
+.article-wrap code{background:var(--bg5);border:1px solid var(--border);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:11px;color:var(--cyan)}
+
+/* ══ META OUTPUT ═══════════════════════════════════════ */
+.meta-field{margin-bottom:14px}
+.meta-label{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;font-family:var(--font-head)}
+.meta-val{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--t1);font-family:var(--mono);line-height:1.5;word-break:break-all}
+
+/* ══ BACKLINK OUTPUT ═══════════════════════════════════ */
+.bl-item{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:8px;transition:border-color 0.15s}
+.bl-item:hover{border-color:var(--border2)}
+.bl-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.bl-url{font-size:12px;color:var(--acc);font-family:var(--mono);word-break:break-all;flex:1;margin-right:12px}
+.bl-metrics{display:flex;gap:6px;flex-shrink:0}
+.bl-action{font-size:11px;color:var(--t3);line-height:1.5}
+
+/* ══ DASHBOARD ═════════════════════════════════════════ */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:18px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.stat-card.c-blue::before{background:linear-gradient(90deg,var(--acc),transparent)}
+.stat-card.c-green::before{background:linear-gradient(90deg,var(--green),transparent)}
+.stat-card.c-amber::before{background:linear-gradient(90deg,var(--amber),transparent)}
+.stat-card.c-purple::before{background:linear-gradient(90deg,var(--purple),transparent)}
+.stat-icon{font-size:22px;margin-bottom:12px}
+.stat-val{font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.stat-label{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em}
+.stat-change{font-size:11px;color:var(--green);margin-top:4px}
+
+.workflow-strip{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:20px;margin-bottom:24px}
+.workflow-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:14px}
+.wf-step{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;cursor:pointer;padding:12px 8px;border-radius:var(--r);transition:background 0.15s}
+.wf-step:hover{background:var(--bg4)}
+.wf-step::after{content:'→';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--t4)}
+.wf-step:last-child::after{display:none}
+.wf-num{width:28px;height:28px;border-radius:50%;background:var(--bg5);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:11px;font-weight:700;color:var(--t3)}
+.wf-num.done{background:var(--green-g);border-color:var(--green);color:var(--green)}
+.wf-num.active{background:var(--acc-g);border-color:var(--acc);color:var(--acc)}
+.wf-label{font-size:10px;color:var(--t3);text-align:center;line-height:1.3}
+
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.module-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:20px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden}
+.module-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--acc-g),transparent);opacity:0;transition:opacity 0.2s}
+.module-card:hover::before{opacity:1}
+.module-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.module-num{font-family:var(--font-head);font-size:10px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.module-icon{font-size:26px;margin-bottom:12px}
+.module-title{font-family:var(--font-head);font-size:15px;font-weight:600;color:var(--t1);margin-bottom:6px}
+.module-desc{font-size:12px;color:var(--t3);line-height:1.6;margin-bottom:12px}
+.module-cta{font-size:12px;color:var(--acc);font-weight:500}
+
+/* ══ API SETUP ══════════════════════════════════════════ */
+.api-setup-card{background:linear-gradient(135deg,rgba(79,142,247,0.06),rgba(167,139,250,0.04));border:1px solid rgba(79,142,247,0.2);border-radius:var(--r2);padding:20px;margin-bottom:22px;display:flex;align-items:flex-start;gap:16px}
+.api-setup-card.ok{background:linear-gradient(135deg,rgba(16,208,110,0.06),transparent);border-color:rgba(16,208,110,0.2)}
+.api-setup-icon{font-size:28px;flex-shrink:0}
+.api-setup-title{font-family:var(--font-head);font-size:15px;font-weight:600;color:var(--t1);margin-bottom:4px}
+.api-setup-desc{font-size:12px;color:var(--t3);line-height:1.5;margin-bottom:10px}
+.api-input-row{display:flex;gap:8px}
+.api-input{flex:1;background:var(--bg4);border:1px solid var(--border);border-radius:8px;color:var(--t1);padding:9px 12px;font-size:12px;font-family:var(--mono);outline:none;transition:border-color 0.15s}
+.api-input:focus{border-color:var(--acc)}
+.api-save{background:var(--acc);border:none;color:#fff;padding:9px 18px;border-radius:8px;font-size:12px;cursor:pointer;font-family:var(--font);font-weight:500;white-space:nowrap;transition:background 0.15s}
+.api-save:hover{background:var(--acc2)}
+
+/* ══ TOOL LAYOUT ═══════════════════════════════════════ */
+.tool-layout{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.tool-panel{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:20px;position:sticky;top:0}
+.panel-hd{font-family:var(--font-head);font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+
+/* ══ ARTICLE SIGNALS ═══════════════════════════════════ */
+.signals-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+
+/* ══ COMPETITOR ANALYSIS ══════════════════════════════ */
+.comp-card{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:8px}
+.comp-url{font-size:11px;color:var(--acc);font-family:var(--mono);margin-bottom:6px}
+.comp-title{font-size:13px;color:var(--t1);margin-bottom:4px;font-weight:500}
+.comp-gaps{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.gap-item{font-size:11px;color:var(--amber);padding:2px 0;display:flex;align-items:center;gap:6px}
+
+/* ══ TOAST ═════════════════════════════════════════════ */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:12px 18px;font-size:12px;color:var(--t1);z-index:9999;display:none;align-items:center;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,0.5)}
+.toast.show{display:flex;animation:slideUp 0.3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ SCROLLBAR ══════════════════════════════════════════ */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px}
+
+/* ══ TABS ═══════════════════════════════════════════════ */
+.tabs{display:flex;gap:4px;margin-bottom:18px;background:var(--bg4);padding:4px;border-radius:var(--r);border:1px solid var(--border)}
+.tab{flex:1;padding:7px;text-align:center;font-size:12px;color:var(--t3);cursor:pointer;border-radius:7px;transition:all 0.15s;font-family:var(--font-head);font-weight:500}
+.tab.active{background:var(--bg3);color:var(--t1);border:1px solid var(--border2)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><span id="toast-icon">✅</span><span id="toast-msg">Done!</span></div>
+
+<!-- ══ SIDEBAR ═════════════════════════════════════════════════════════ -->
+<div class="sidebar">
+  <div class="logo-area">
+    <div class="logo-row">
+      <div class="logo-icon">🚀</div>
+      <div>
+        <div class="logo-name">SEO Autopilot</div>
+        <div class="logo-tag">A-to-Z Intelligence</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Overview</div>
+    <div class="nav-item active" onclick="nav('dashboard',this)"><span class="nav-icon">🏠</span>Dashboard</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Research Phase</div>
+    <div class="nav-item" onclick="nav('niche',this)"><span class="nav-icon">🎯</span>Niche Analyzer<span class="nav-step" id="step-1">1</span></div>
+    <div class="nav-item" onclick="nav('keywords',this)"><span class="nav-icon">🔍</span>Keyword Research<span class="nav-step" id="step-2">2</span></div>
+    <div class="nav-item" onclick="nav('grouping',this)"><span class="nav-icon">📦</span>Keyword Grouping<span class="nav-step" id="step-3">3</span></div>
+    <div class="nav-item" onclick="nav('topical',this)"><span class="nav-icon">🗺️</span>Topical Map<span class="nav-step" id="step-4">4</span></div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Content Phase</div>
+    <div class="nav-item" onclick="nav('competitor',this)"><span class="nav-icon">🔬</span>Competitor Analysis<span class="nav-step" id="step-5">5</span></div>
+    <div class="nav-item" onclick="nav('writer',this)"><span class="nav-icon">✍️</span>Article Writer<span class="nav-badge">AI</span></div>
+    <div class="nav-item" onclick="nav('onpage',this)"><span class="nav-icon">🏷️</span>On-Page SEO</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Authority Phase</div>
+    <div class="nav-item" onclick="nav('backlinks',this)"><span class="nav-icon">🔗</span>Backlink Prospector</div>
+    <div class="nav-item" onclick="nav('sheet',this)"><span class="nav-icon">📊</span>Sheet Export</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">History</div>
+    <div class="nav-item" onclick="nav('saved',this)"><span class="nav-icon">📄</span>Saved Projects</div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="api-indicator"><div class="dot" id="api-dot"></div><span id="api-status-text">API key required</span></div>
+  </div>
+</div>
+
+<!-- ══ MAIN ════════════════════════════════════════════════════════════ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="pg-title" id="pg-title">Dashboard</span>
+      <span class="pg-sep">—</span>
+      <span class="pg-sub" id="pg-sub">Welcome to SEO Autopilot</span>
+    </div>
+    <div class="topbar-right">
+      <div class="workflow-progress" id="wf-progress">
+        <span style="font-size:11px;color:var(--t3);margin-right:4px;">Progress:</span>
+        <div class="wp-step" id="wp1"></div><div class="wp-step" id="wp2"></div><div class="wp-step" id="wp3"></div>
+        <div class="wp-step" id="wp4"></div><div class="wp-step" id="wp5"></div><div class="wp-step" id="wp6"></div>
+      </div>
+      <button class="btn btn-ghost" onclick="nav('saved',document.querySelector('[onclick*=saved]'))">📄 Projects</button>
+      <button class="btn btn-acc" onclick="nav('niche',document.querySelectorAll('.nav-item')[1])">🎯 Start Research</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ DASHBOARD ══════════════════════════════════════════════════ -->
+    <div class="page active" id="page-dashboard">
+      <div class="api-setup-card" id="api-card">
+        <div class="api-setup-icon">🔑</div>
+        <div style="flex:1">
+          <div class="api-setup-title">Connect Claude AI — Power All Modules</div>
+          <div class="api-setup-desc">Get your free API key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--acc)">console.anthropic.com</a> — All 8 modules use Claude AI for real analysis.</div>
+          <div class="api-input-row">
+            <input class="api-input" id="api-key-input" type="password" placeholder="sk-ant-api03-..."/>
+            <button class="api-save" onclick="saveKey()">Connect</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card c-blue"><div class="stat-icon">🎯</div><div class="stat-val" id="s-niches">0</div><div class="stat-label">Niches Analyzed</div></div>
+        <div class="stat-card c-green"><div class="stat-icon">🔍</div><div class="stat-val" id="s-kw">0</div><div class="stat-label">Keywords Found</div></div>
+        <div class="stat-card c-amber"><div class="stat-icon">✍️</div><div class="stat-val" id="s-articles">0</div><div class="stat-label">Articles Written</div></div>
+        <div class="stat-card c-purple"><div class="stat-icon">🔗</div><div class="stat-val" id="s-bl">0</div><div class="stat-label">Backlinks Found</div></div>
+      </div>
+
+      <div class="workflow-strip">
+        <div class="section-label">⚡ A-to-Z Workflow — Follow These Steps</div>
+        <div class="workflow-steps">
+          <div class="wf-step" onclick="nav('niche',document.querySelectorAll('.nav-item')[1])"><div class="wf-num" id="wn1">1</div><div class="wf-label">Niche<br/>Analyzer</div></div>
+          <div class="wf-step" onclick="nav('keywords',document.querySelectorAll('.nav-item')[2])"><div class="wf-num" id="wn2">2</div><div class="wf-label">Keyword<br/>Research</div></div>
+          <div class="wf-step" onclick="nav('grouping',document.querySelectorAll('.nav-item')[3])"><div class="wf-num" id="wn3">3</div><div class="wf-label">KW<br/>Grouping</div></div>
+          <div class="wf-step" onclick="nav('topical',document.querySelectorAll('.nav-item')[4])"><div class="wf-num" id="wn4">4</div><div class="wf-label">Topical<br/>Map</div></div>
+          <div class="wf-step" onclick="nav('competitor',document.querySelectorAll('.nav-item')[5])"><div class="wf-num" id="wn5">5</div><div class="wf-label">Competitor<br/>Analysis</div></div>
+          <div class="wf-step" onclick="nav('writer',document.querySelectorAll('.nav-item')[6])"><div class="wf-num" id="wn6">6</div><div class="wf-label">Write<br/>Article</div></div>
+        </div>
+      </div>
+
+      <div class="modules-grid">
+        <div class="module-card" onclick="nav('niche',document.querySelectorAll('.nav-item')[1])">
+          <div class="module-num">Module 01</div><div class="module-icon">🎯</div>
+          <div class="module-title">Niche Analyzer</div>
+          <div class="module-desc">Full niche validation: KD &lt;15, volume &gt;18K, DA &lt;10 SERP sites, trend check, evergreen score, competition level.</div>
+          <div class="module-cta">Analyze Niche →</div>
+        </div>
+        <div class="module-card" onclick="nav('keywords',document.querySelectorAll('.nav-item')[2])">
+          <div class="module-num">Module 02</div><div class="module-icon">🔍</div>
+          <div class="module-title">Keyword Research</div>
+          <div class="module-desc">Find 20+ related keywords with volume, KD, CPC, intent classification and LSI terms for any niche.</div>
+          <div class="module-cta">Find Keywords →</div>
+        </div>
+        <div class="module-card" onclick="nav('grouping',document.querySelectorAll('.nav-item')[3])">
+          <div class="module-num">Module 03</div><div class="module-icon">📦</div>
+          <div class="module-title">Keyword Grouping</div>
+          <div class="module-desc">Auto-group keywords by topic clusters, search intent, and funnel stage. Ready for content calendar.</div>
+          <div class="module-cta">Group Keywords →</div>
+        </div>
+        <div class="module-card" onclick="nav('topical',document.querySelectorAll('.nav-item')[4])">
+          <div class="module-num">Module 04</div><div class="module-icon">🗺️</div>
+          <div class="module-title">Topical Map</div>
+          <div class="module-desc">Build pillar + cluster topical authority map with AEO questions optimized for AI Overviews.</div>
+          <div class="module-cta">Build Map →</div>
+        </div>
+        <div class="module-card" onclick="nav('competitor',document.querySelectorAll('.nav-item')[5])">
+          <div class="module-num">Module 05</div><div class="module-icon">🔬</div>
+          <div class="module-title">Competitor Analysis</div>
+          <div class="module-desc">Analyze top 10 competitors: on-page SEO, title, meta, content gaps, missing angles, DA & backlinks.</div>
+          <div class="module-cta">Analyze Competitors →</div>
+        </div>
+        <div class="module-card" onclick="nav('writer',document.querySelectorAll('.nav-item')[6])">
+          <div class="module-num">Module 06</div><div class="module-icon">✍️</div>
+          <div class="module-title">Article Writer</div>
+          <div class="module-desc">Full SEO article with competitor gap filling, EEAT, anti-AI style, stats, internal links, FAQ, meta.</div>
+          <div class="module-cta">Write Article →</div>
+        </div>
+        <div class="module-card" onclick="nav('onpage',document.querySelectorAll('.nav-item')[7])">
+          <div class="module-num">Module 07</div><div class="module-icon">🏷️</div>
+          <div class="module-title">On-Page SEO</div>
+          <div class="module-desc">Generate SEO title, meta description, H1, H2s, URL slug, alt texts, schema markup & internal anchor texts.</div>
+          <div class="module-cta">Optimize Page →</div>
+        </div>
+        <div class="module-card" onclick="nav('backlinks',document.querySelectorAll('.nav-item')[8])">
+          <div class="module-num">Module 08</div><div class="module-icon">🔗</div>
+          <div class="module-title">Backlink Prospector</div>
+          <div class="module-desc">Find DA&gt;40, traffic&gt;0, spam&lt;10 sites. Competitor backlink replication. Natural outreach list with strategies.</div>
+          <div class="module-cta">Find Backlinks →</div>
+        </div>
+        <div class="module-card" onclick="nav('sheet',document.querySelectorAll('.nav-item')[9])">
+          <div class="module-num">Module 09</div><div class="module-icon">📊</div>
+          <div class="module-title">Sheet Export</div>
+          <div class="module-desc">Export everything to Google Sheets format for Make.com → WordPress auto-publish pipeline.</div>
+          <div class="module-cta">Export Data →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 1: NICHE ANALYZER ══════════════════════════════════ -->
+    <div class="page" id="page-niche">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">🎯 Niche Configuration</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Niche / Category</label><input class="form-input" id="n-niche" placeholder="e.g. Mod APK, Recipe Blogs, Finance..."/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Niche Type</label>
+            <select class="form-select" id="n-type"><option>Information / Blog</option><option>Affiliate / Review</option><option>News / Trending</option><option>Tool / SaaS</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Target Audience Region</label>
+            <select class="form-select" id="n-region"><option>🇺🇸 USA (Tier 1)</option><option>🇬🇧 UK (Tier 1)</option><option>🇦🇺 Australia</option><option>🇵🇰 Pakistan</option><option>🌍 Global</option></select></div>
+          <div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:14px">
+            <div class="section-label" style="margin-bottom:10px">✅ Validation Criteria</div>
+            <div style="font-size:11px;color:var(--t3);line-height:2">
+              📊 KD: Less than 15<br>
+              📈 Volume: More than 18,000/mo<br>
+              🌐 DA &lt;10 sites on SERP: 3+ required<br>
+              📉 Trend: Stable or Rising<br>
+              🌿 Evergreen: Yes required<br>
+              📝 Articles on SERP: Low preferred<br>
+              🔗 Backlink Profile: Low preferred
+            </div>
+          </div>
+          <button class="run-btn" id="n-btn" onclick="runNiche()">🎯 Analyze Niche</button>
+        </div>
+        <div class="result-area" id="niche-result">
+          <div class="result-empty"><div class="result-empty-icon">🎯</div><div class="result-empty-text">Enter a niche and click Analyze. AI will check all 7 criteria and give GO / MAYBE / NO verdict.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 2: KEYWORD RESEARCH ════════════════════════════════ -->
+    <div class="page" id="page-keywords">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">🔍 Keyword Settings</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Niche / Seed Keyword</label><input class="form-input" id="kw-seed" placeholder="e.g. Minecraft Mod APK, weight loss tips..."/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Number of Keywords</label>
+            <select class="form-select" id="kw-num"><option>15 keywords</option><option>20 keywords</option><option>30 keywords</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Max KD Filter</label>
+            <select class="form-select" id="kw-kd"><option>KD 0–15 (Best for Info)</option><option>KD 0–25</option><option>KD 0–35</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Intent Focus</label>
+            <select class="form-select" id="kw-intent"><option>All Intents</option><option>Informational Only</option><option>Commercial + Transactional</option></select></div>
+          <button class="run-btn" id="kw-btn" onclick="runKeywords()">🔍 Research Keywords</button>
+        </div>
+        <div class="result-area" id="kw-result">
+          <div class="result-empty"><div class="result-empty-icon">🔍</div><div class="result-empty-text">Enter your seed keyword. AI will return 15-30 real keywords with volume, KD, CPC & intent.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 3: KEYWORD GROUPING ════════════════════════════════ -->
+    <div class="page" id="page-grouping">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">📦 Grouping Settings</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Niche / Topic</label><input class="form-input" id="grp-topic" placeholder="e.g. Mod APK Downloads"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Paste Keywords (one per line)</label><textarea class="form-textarea" id="grp-kws" placeholder="minecraft mod apk&#10;minecraft mod apk free&#10;best minecraft mods&#10;..." style="min-height:140px"></textarea></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Group By</label>
+            <select class="form-select" id="grp-by"><option>Topic + Intent</option><option>Funnel Stage</option><option>Article Type</option></select></div>
+          <button class="run-btn" id="grp-btn" onclick="runGrouping()">📦 Group Keywords</button>
+        </div>
+        <div class="result-area" id="grp-result">
+          <div class="result-empty"><div class="result-empty-icon">📦</div><div class="result-empty-text">Paste your keywords and AI will group them into topic clusters with content recommendations.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 4: TOPICAL MAP ══════════════════════════════════════ -->
+    <div class="page" id="page-topical">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">🗺️ Map Settings</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Main Topic</label><input class="form-input" id="tm-topic" placeholder="e.g. Mod APK, Keto Diet..."/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Map Depth</label>
+            <select class="form-select" id="tm-depth"><option>3 Pillars × 5 Clusters</option><option>5 Pillars × 4 Clusters</option><option>4 Pillars × 6 Clusters</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">AEO / AI Overviews</label>
+            <select class="form-select" id="tm-aeo"><option>Yes — Include AEO Questions</option><option>No</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Internal Link Strategy</label>
+            <select class="form-select" id="tm-link"><option>Hub & Spoke</option><option>Linear Chain</option><option>Mesh Network</option></select></div>
+          <button class="run-btn" id="tm-btn" onclick="runTopical()">🗺️ Build Topical Map</button>
+        </div>
+        <div class="result-area" id="tm-result">
+          <div class="result-empty"><div class="result-empty-icon">🗺️</div><div class="result-empty-text">Enter your main topic. AI builds a full pillar + cluster topical authority map.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 5: COMPETITOR ANALYSIS ═════════════════════════════ -->
+    <div class="page" id="page-competitor">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">🔬 Analysis Settings</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Target Keyword</label><input class="form-input" id="comp-kw" placeholder="e.g. best minecraft mod apk 2025"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Your Niche</label><input class="form-input" id="comp-niche" placeholder="e.g. Mod APK, Gaming"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Analyze Depth</label>
+            <select class="form-select" id="comp-depth"><option>Top 5 Competitors</option><option>Top 10 Competitors</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Focus Areas</label>
+            <select class="form-select" id="comp-focus"><option>All (Title + Meta + Gaps + On-Page)</option><option>Content Gaps Only</option><option>On-Page SEO Only</option></select></div>
+          <button class="run-btn" id="comp-btn" onclick="runCompetitor()">🔬 Analyze Competitors</button>
+        </div>
+        <div class="result-area" id="comp-result">
+          <div class="result-empty"><div class="result-empty-icon">🔬</div><div class="result-empty-text">Enter your keyword. AI simulates top competitor analysis: titles, metas, content gaps & on-page patterns.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 6: ARTICLE WRITER ══════════════════════════════════ -->
+    <div class="page" id="page-writer">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">✍️ Article Settings</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Target Keyword</label><input class="form-input" id="art-kw" placeholder="e.g. Best Minecraft Mod APK 2025"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Article Type</label>
+            <select class="form-select" id="art-type"><option>Blog Post</option><option>How-To Guide</option><option>Listicle (Top 10)</option><option>Comparison / Review</option><option>Ultimate Guide</option><option>Case Study</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Word Count</label>
+            <select class="form-select" id="art-words"><option>1000 words</option><option>1500 words</option><option>2000 words</option><option>2500 words</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Competitor Gaps to Fill</label><textarea class="form-textarea" id="art-gaps" placeholder="Paste content gaps from Module 5 (optional)..." style="min-height:60px"></textarea></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Internal Links (comma-sep)</label><input class="form-input" id="art-links" placeholder="e.g. /minecraft-mods, /mod-apk-guide"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Author Name (EEAT)</label><input class="form-input" id="art-author" placeholder="e.g. Ahmed Khan"/></div>
+          <button class="run-btn" id="art-btn" onclick="runWriter()">✍️ Write Article</button>
+        </div>
+        <div class="result-area" id="art-result" style="min-height:500px">
+          <div class="result-empty"><div class="result-empty-icon">✍️</div><div class="result-empty-text">Enter keyword + optional gaps from Module 5. AI writes a full SEO-optimized article in your niche.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 7: ON-PAGE SEO ══════════════════════════════════════ -->
+    <div class="page" id="page-onpage">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">🏷️ On-Page Settings</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Primary Keyword</label><input class="form-input" id="op-kw" placeholder="e.g. best minecraft mod apk"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Brand / Site Name</label><input class="form-input" id="op-brand" placeholder="e.g. ModZone.net"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Secondary Keywords</label><input class="form-input" id="op-secondary" placeholder="e.g. minecraft mods, mod apk download"/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Page Type</label>
+            <select class="form-select" id="op-type"><option>Blog Post</option><option>Homepage</option><option>Category Page</option><option>Product / Download Page</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Internal Pages to Link</label><input class="form-input" id="op-links" placeholder="/page1, /page2, /page3"/></div>
+          <button class="run-btn" id="op-btn" onclick="runOnPage()">🏷️ Generate On-Page SEO</button>
+        </div>
+        <div class="result-area" id="op-result">
+          <div class="result-empty"><div class="result-empty-icon">🏷️</div><div class="result-empty-text">Enter keyword. AI generates full on-page SEO: title, meta, H1, H2s, schema, anchor texts, alt tags.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 8: BACKLINK PROSPECTOR ═════════════════════════════ -->
+    <div class="page" id="page-backlinks">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <div class="panel-hd">🔗 Backlink Settings</div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Your Niche</label><input class="form-input" id="bl-niche" placeholder="e.g. Mod APK, Personal Finance..."/></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Competitor URLs (optional)</label><textarea class="form-textarea" id="bl-comps" placeholder="https://competitor1.com&#10;https://competitor2.com" style="min-height:70px"></textarea></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">DA Filter</label>
+            <select class="form-select" id="bl-da"><option>DA 40+ (Recommended)</option><option>DA 30+</option><option>DA 50+</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Link Types</label>
+            <select class="form-select" id="bl-types"><option>All Types</option><option>Guest Posts Only</option><option>Resource Pages Only</option><option>Forum / Community</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Max Spam Score</label>
+            <select class="form-select" id="bl-spam"><option>Less than 10 (Recommended)</option><option>Less than 20</option><option>Any</option></select></div>
+          <button class="run-btn" id="bl-btn" onclick="runBacklinks()">🔗 Find Opportunities</button>
+        </div>
+        <div class="result-area" id="bl-result">
+          <div class="result-empty"><div class="result-empty-icon">🔗</div><div class="result-empty-text">Enter your niche. AI finds real DA40+ backlink opportunities with outreach strategies and competitor sources.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MODULE 9: SHEET EXPORT ═════════════════════════════════════ -->
+    <div class="page" id="page-sheet">
+      <div class="card">
+        <div class="section-label">📊 Google Sheets Export — Make.com → WordPress Pipeline</div>
+        <p style="font-size:12px;color:var(--t3);margin-bottom:20px;line-height:1.6">Fill in your article details to generate a tab-separated row ready to paste in Google Sheets for your automation pipeline.</p>
+        <div class="form-row cols2">
+          <div class="form-group"><label class="form-label">Article Title</label><input class="form-input" id="sh-title" placeholder="Full article title"/></div>
+          <div class="form-group"><label class="form-label">URL Slug</label><input class="form-input" id="sh-slug" placeholder="url-slug-here"/></div>
+          <div class="form-group"><label class="form-label">Meta Description</label><input class="form-input" id="sh-desc" placeholder="155-160 char description"/></div>
+          <div class="form-group"><label class="form-label">Category</label><input class="form-input" id="sh-cat" placeholder="e.g. Mod APK"/></div>
+          <div class="form-group"><label class="form-label">Focus Keyword</label><input class="form-input" id="sh-kw" placeholder="Primary keyword"/></div>
+          <div class="form-group"><label class="form-label">Secondary Keywords</label><input class="form-input" id="sh-sec" placeholder="kw1, kw2, kw3"/></div>
+          <div class="form-group"><label class="form-label">Featured Image Alt</label><input class="form-input" id="sh-alt" placeholder="Image alt text"/></div>
+          <div class="form-group"><label class="form-label">Publish Status</label><select class="form-select" id="sh-status"><option>Draft</option><option>Publish</option><option>Schedule</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Internal Links (pipe-separated)</label><input class="form-input" id="sh-links" placeholder="/page1|/page2|/page3"/></div>
+        </div>
+        <button class="run-btn" style="max-width:220px" onclick="runSheet()">📊 Generate Sheet Row</button>
+        <div id="sh-result" style="margin-top:18px"></div>
+      </div>
+    </div>
+
+    <!-- ══ SAVED PROJECTS ════════════════════════════════════════════ -->
+    <div class="page" id="page-saved">
+      <div class="card">
+        <div class="result-header"><div class="result-title">📄 Saved Projects</div><button class="icon-btn" onclick="clearSaved()">🗑 Clear All</button></div>
+        <div id="saved-list"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ══ STATE & STORAGE ═══════════════════════════════════════════════════
+let API_KEY = localStorage.getItem('seo_ap_key') || '';
+let stats = JSON.parse(localStorage.getItem('seo_ap_stats') || '{"niches":0,"kw":0,"articles":0,"bl":0}');
+let saved = JSON.parse(localStorage.getItem('seo_ap_saved') || '[]');
+let workflow = JSON.parse(localStorage.getItem('seo_ap_workflow') || '{"steps":[0,0,0,0,0,0]}');
+
+const PAGE_INFO = {
+  dashboard:  ['Dashboard','Welcome to SEO Autopilot'],
+  niche:      ['Niche Analyzer','Module 01 — Validate niche criteria'],
+  keywords:   ['Keyword Research','Module 02 — Find low KD keywords'],
+  grouping:   ['Keyword Grouping','Module 03 — Cluster by topic & intent'],
+  topical:    ['Topical Map','Module 04 — Build authority structure'],
+  competitor: ['Competitor Analysis','Module 05 — Analyze top 10 competitors'],
+  writer:     ['Article Writer','Module 06 — Write full SEO article'],
+  onpage:     ['On-Page SEO','Module 07 — Title, meta, schema, anchors'],
+  backlinks:  ['Backlink Prospector','Module 08 — Find DA40+ opportunities'],
+  sheet:      ['Sheet Export','Module 09 — Make.com pipeline'],
+  saved:      ['Saved Projects','Your project history']
+};
+
+// ══ INIT ═════════════════════════════════════════════════════════════
+window.onload = () => {
+  updateStats();
+  renderSaved();
+  updateWorkflow();
+  if (API_KEY) { updateApiUI(true); }
+};
+
+function updateStats() {
+  document.getElementById('s-niches').textContent = stats.niches;
+  document.getElementById('s-kw').textContent = stats.kw;
+  document.getElementById('s-articles').textContent = stats.articles;
+  document.getElementById('s-bl').textContent = stats.bl;
+}
+function saveStats() { localStorage.setItem('seo_ap_stats', JSON.stringify(stats)); updateStats(); }
+function saveWorkflow() { localStorage.setItem('seo_ap_workflow', JSON.stringify(workflow)); updateWorkflow(); }
+
+function updateWorkflow() {
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById('wn' + i);
+    const step = document.getElementById('step-' + i);
+    const wp = document.getElementById('wp' + i);
+    const done = workflow.steps[i-1] === 2;
+    const active = workflow.steps[i-1] === 1;
+    if (el) { el.className = 'wf-num' + (done?' done':active?' active':''); if(done) el.textContent='✓'; }
+    if (step) { step.className = 'nav-step' + (done?' done':active?' active':''); if(done) step.textContent='✓'; }
+    if (wp) { wp.className = 'wp-step' + (done?' done':active?' active':''); }
+  }
+}
+
+function markStep(n) {
+  workflow.steps[n-1] = 2;
+  saveWorkflow();
+}
+
+// ══ API ═══════════════════════════════════════════════════════════════
+function saveKey() {
+  const v = document.getElementById('api-key-input').value.trim();
+  if (!v.startsWith('sk-ant')) { toast('❌','Invalid key — must start with sk-ant'); return; }
+  API_KEY = v;
+  localStorage.setItem('seo_ap_key', v);
+  updateApiUI(true);
+  toast('✅','Claude AI connected!');
+}
+
+function updateApiUI(ok) {
+  const dot = document.getElementById('api-dot');
+  const txt = document.getElementById('api-status-text');
+  const card = document.getElementById('api-card');
+  dot.className = 'dot' + (ok?' on':'');
+  txt.textContent = ok ? 'Claude AI Active' : 'API key required';
+  if (ok && card) {
+    card.classList.add('ok');
+    card.querySelector('.api-setup-title').textContent = '✅ Claude AI Connected — All Modules Active';
+    card.querySelector('.api-setup-desc').textContent = 'All 8 AI modules are powered and ready to use.';
+    card.querySelector('.api-input-row').style.display = 'none';
+  }
+}
+
+// ══ NAVIGATION ════════════════════════════════════════════════════════
+function nav(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  const [t, s] = PAGE_INFO[id] || [id, ''];
+  document.getElementById('pg-title').textContent = t;
+  document.getElementById('pg-sub').textContent = s;
+  if (id !== 'dashboard') window.scrollTo(0, 0);
+}
+
+// ══ TOAST ═════════════════════════════════════════════════════════════
+function toast(icon, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ══ AI CALL ═══════════════════════════════════════════════════════════
+async function ai(prompt, sys = 'You are an expert SEO strategist.', maxTok = 4000) {
+  if (!API_KEY) throw new Error('Please connect your Claude API key on the Dashboard first.');
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': API_KEY,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTok,
+      system: sys,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if (!r.ok) { const e = await r.json(); throw new Error(e.error?.message || 'API Error'); }
+  return (await r.json()).content[0].text;
+}
+
+function parseJSON(raw) {
+  const m = raw.match(/[\[{][\s\S]*[\]}]/);
+  if (!m) throw new Error('Could not parse AI response. Try again.');
+  return JSON.parse(m[0]);
+}
+
+function setLoading(id, msg, sub = '') {
+  document.getElementById(id).innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div class="loading-msg">${msg}<span class="dot-anim"></span></div>${sub ? `<div class="loading-sub">${sub}</div>` : ''}</div>`;
+}
+
+function disBtn(id, label = '⏳ Processing...') {
+  const b = document.getElementById(id);
+  b.disabled = true; b.textContent = label;
+}
+function enBtn(id, label) {
+  const b = document.getElementById(id);
+  b.disabled = false; b.textContent = label;
+}
+
+function copyTxt(txt) {
+  navigator.clipboard.writeText(txt).then(() => toast('📋', 'Copied to clipboard!'));
+}
+
+// ══ MODULE 1: NICHE ANALYZER ══════════════════════════════════════════
+async function runNiche() {
+  const niche = document.getElementById('n-niche').value.trim();
+  if (!niche) { toast('⚠️', 'Enter a niche first'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('n-btn', '⏳ Analyzing...');
+  setLoading('niche-result', 'Analyzing niche: ' + niche, 'Checking KD, volume, SERP DA, trends...');
+  const type = document.getElementById('n-type').value;
+  const region = document.getElementById('n-region').value;
+  const prompt = `You are a professional niche analyst. Deeply analyze this niche for a blogging website: "${niche}" (Type: ${type}, Region: ${region})
+
+Evaluate against these EXACT criteria for an info/blog site:
+1. KD Score: Ideally less than 15
+2. Monthly Search Volume: Ideally more than 18,000/mo
+3. SERP Low DA Sites: Count of DA<10 sites in top 10 (need 3+)
+4. Trend: Stable, Rising, or Declining
+5. Evergreen: Yes or No
+6. Article Saturation on SERP: Low / Medium / High
+7. Backlink Profile Difficulty: Low / Medium / High
+
+Also suggest 5 specific sub-niches within "${niche}" that meet these criteria.
+
+Return ONLY valid JSON (no markdown, no explanation):
+{
+  "niche": "${niche}",
+  "verdict": "GO" or "MAYBE" or "NO",
+  "verdict_reason": "1-2 sentence explanation",
+  "metrics": {
+    "kd": "X-XX (Low/Medium/High)",
+    "kd_score": 5,
+    "volume": "XX,000/mo",
+    "volume_ok": true,
+    "low_da_sites": 4,
+    "low_da_ok": true,
+    "trend": "Stable/Rising/Declining",
+    "trend_ok": true,
+    "evergreen": true,
+    "article_saturation": "Low/Medium/High",
+    "saturation_ok": true,
+    "backlink_difficulty": "Low/Medium/High",
+    "backlink_ok": true
+  },
+  "overall_score": 82,
+  "sub_niches": [
+    {"name": "sub-niche name", "why": "why it's good", "volume_est": "X,000/mo", "kd_est": "5-10"}
+  ],
+  "recommendation": "Detailed recommendation paragraph"
+}`;
+  try {
+    const raw = await ai(prompt);
+    const d = parseJSON(raw);
+    const vClass = d.verdict === 'GO' ? 'verdict-go' : d.verdict === 'MAYBE' ? 'verdict-maybe' : 'verdict-no';
+    const scoreColor = d.overall_score >= 70 ? 'green' : d.overall_score >= 50 ? 'amber' : 'red';
+
+    const criteriaRows = [
+      ['KD Score', d.metrics.kd, d.metrics.kd_score <= 15 ? '✅' : '⚠️', d.metrics.kd_score <= 15],
+      ['Monthly Volume', d.metrics.volume, d.metrics.volume_ok ? '✅' : '❌', d.metrics.volume_ok],
+      ['Low DA Sites on SERP', d.metrics.low_da_sites + ' found', d.metrics.low_da_ok ? '✅' : '❌', d.metrics.low_da_ok],
+      ['Trend Direction', d.metrics.trend, d.metrics.trend_ok ? '✅' : '⚠️', d.metrics.trend_ok],
+      ['Evergreen Topic', d.metrics.evergreen ? 'Yes' : 'No', d.metrics.evergreen ? '✅' : '❌', d.metrics.evergreen],
+      ['Article Saturation', d.metrics.article_saturation, d.metrics.saturation_ok ? '✅' : '⚠️', d.metrics.saturation_ok],
+      ['Backlink Difficulty', d.metrics.backlink_difficulty, d.metrics.backlink_ok ? '✅' : '⚠️', d.metrics.backlink_ok]
+    ];
+
+    document.getElementById('niche-result').innerHTML = `
+      <div class="result-header">
+        <div class="result-title">Niche Analysis: "${d.niche}"</div>
+        <div class="result-actions">
+          <span class="niche-verdict ${vClass}">${d.verdict === 'GO' ? '✅ GO' : d.verdict === 'MAYBE' ? '⚡ MAYBE' : '❌ NO-GO'}</span>
+          <button class="icon-btn" onclick="copyTxt(${JSON.stringify(JSON.stringify(d, null, 2))})">📋 Export</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+        <div class="card-sm">
+          <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Overall Score</div>
+          <div style="font-family:var(--font-head);font-size:36px;font-weight:700;color:var(--t1)">${d.overall_score}<span style="font-size:16px;color:var(--t3)">/100</span></div>
+          <div class="score-bar"><div class="score-fill ${scoreColor}" style="width:${d.overall_score}%"></div></div>
+          <div style="font-size:12px;color:var(--t3);margin-top:8px;line-height:1.5">${d.verdict_reason}</div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Criteria Checklist</div>
+          ${criteriaRows.map(([label, val, icon, ok]) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:11px">
+            <span style="color:var(--t3)">${label}</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="color:${ok ? 'var(--green)' : 'var(--amber)'};">${val}</span><span>${icon}</span></span>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="margin-bottom:16px">
+        <div class="section-label">📋 Recommendation</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.7;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:14px">${d.recommendation}</div>
+      </div>
+      <div>
+        <div class="section-label">🎯 Suggested Sub-Niches</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${(d.sub_niches||[]).map(s => `
+          <div class="niche-card" onclick="document.getElementById('kw-seed').value='${s.name}';nav('keywords',document.querySelectorAll('.nav-item')[2])">
+            <div class="niche-card-top"><div class="niche-name">${s.name}</div></div>
+            <div style="font-size:11px;color:var(--t3);line-height:1.5;margin-bottom:8px">${s.why}</div>
+            <div style="display:flex;gap:8px"><span class="badge b-green">${s.volume_est}</span><span class="badge b-amber">KD ${s.kd_est}</span><span class="badge b-gray" style="margin-left:auto;cursor:pointer">→ Research KWs</span></div>
+          </div>`).join('')}
+        </div>
+      </div>`;
+
+    stats.niches++; saveStats(); markStep(1);
+    saveProject({ type: 'Niche Analysis', title: niche, data: d, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('niche-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('n-btn', '🎯 Analyze Niche');
+}
+
+// ══ MODULE 2: KEYWORD RESEARCH ════════════════════════════════════════
+async function runKeywords() {
+  const seed = document.getElementById('kw-seed').value.trim();
+  if (!seed) { toast('⚠️', 'Enter a seed keyword'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('kw-btn', '⏳ Researching...');
+  setLoading('kw-result', 'Finding keywords for: ' + seed, 'Generating volume, KD & intent data...');
+  const num = document.getElementById('kw-num').value.replace(' keywords','');
+  const kd = document.getElementById('kw-kd').value;
+  const intent = document.getElementById('kw-intent').value;
+  const prompt = `You are an expert SEO keyword researcher. Generate ${num} real low-competition keywords for: "${seed}"
+KD filter: ${kd} | Intent: ${intent}
+
+Return ONLY valid JSON array (no markdown):
+[{
+  "keyword": "exact keyword phrase",
+  "volume": "XXX/mo",
+  "kd": 5,
+  "cpc": "$X.XX",
+  "intent": "Informational/Commercial/Transactional/Navigational",
+  "type": "long-tail/medium-tail/short-tail",
+  "priority": "High/Medium/Low",
+  "notes": "brief note on why this keyword is valuable"
+}]
+
+Rules: Be specific to "${seed}" niche. KD must be realistic (0-35 range). Mix question-based, listicle, how-to, best, review type keywords.`;
+  try {
+    const raw = await ai(prompt);
+    const kws = parseJSON(raw);
+    const avg = Math.round(kws.reduce((a, k) => a + (k.kd || 0), 0) / kws.length);
+    const intentColors = { Informational:'b-purple', Commercial:'b-blue', Transactional:'b-green', Navigational:'b-gray' };
+    const priorityColors = { High:'b-green', Medium:'b-amber', Low:'b-gray' };
+    const kwText = kws.map(k => `${k.keyword}\t${k.volume}\t${k.kd}\t${k.intent}\t${k.cpc}`).join('\n');
+
+    document.getElementById('kw-result').innerHTML = `
+      <div class="result-header">
+        <div class="result-title">${kws.length} keywords for "${seed}" — Avg KD: ${avg}</div>
+        <div class="result-actions">
+          <button class="icon-btn" onclick="document.getElementById('grp-kws').value=${JSON.stringify(kws.map(k=>k.keyword).join('\n'))};document.getElementById('grp-topic').value='${seed}';nav('grouping',document.querySelectorAll('.nav-item')[3])">→ Group These</button>
+          <button class="icon-btn" onclick="copyTxt(${JSON.stringify(kwText)})">📋 Export TSV</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Keyword</th><th>Volume</th><th>KD</th><th>CPC</th><th>Intent</th><th>Priority</th></tr></thead>
+        <tbody>
+          ${kws.map(k => `<tr>
+            <td><span class="t-main">${k.keyword}</span><br><span style="font-size:10px;color:var(--t4)">${k.notes||''}</span></td>
+            <td><span class="badge b-green">${k.volume}</span></td>
+            <td><span class="badge ${k.kd<=15?'b-green':k.kd<=25?'b-amber':'b-red'}">${k.kd}</span></td>
+            <td style="color:var(--t2)">${k.cpc}</td>
+            <td><span class="badge ${intentColors[k.intent]||'b-gray'}">${k.intent}</span></td>
+            <td><span class="badge ${priorityColors[k.priority]||'b-gray'}">${k.priority}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+
+    stats.kw += kws.length; saveStats(); markStep(2);
+    saveProject({ type: 'Keyword Research', title: seed + ' (' + kws.length + ' keywords)', data: kws, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('kw-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('kw-btn', '🔍 Research Keywords');
+}
+
+// ══ MODULE 3: KEYWORD GROUPING ════════════════════════════════════════
+async function runGrouping() {
+  const topic = document.getElementById('grp-topic').value.trim();
+  const kws = document.getElementById('grp-kws').value.trim();
+  if (!topic || !kws) { toast('⚠️', 'Enter topic and keywords'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('grp-btn', '⏳ Grouping...');
+  setLoading('grp-result', 'Grouping keywords for: ' + topic);
+  const by = document.getElementById('grp-by').value;
+  const kwList = kws.split('\n').filter(k => k.trim()).map(k => k.trim());
+  const prompt = `You are an SEO content strategist. Group these keywords for the topic "${topic}" by ${by}:
+
+Keywords: ${kwList.join(', ')}
+
+Return ONLY valid JSON (no markdown):
+{
+  "groups": [
+    {
+      "group_name": "Group Name",
+      "intent": "Informational/Commercial/Transactional",
+      "funnel_stage": "Top/Middle/Bottom",
+      "article_type": "How-To Guide/Listicle/Review/Comparison/Ultimate Guide",
+      "target_keyword": "main keyword for this group",
+      "suggested_title": "Suggested article title",
+      "keywords": ["kw1", "kw2", "kw3"],
+      "priority": "High/Medium/Low"
+    }
+  ]
+}`;
+  try {
+    const raw = await ai(prompt);
+    const d = parseJSON(raw);
+    const intentC = { Informational:'b-purple', Commercial:'b-blue', Transactional:'b-green' };
+    const funnelC = { Top:'b-cyan', Middle:'b-amber', Bottom:'b-green' };
+
+    document.getElementById('grp-result').innerHTML = `
+      <div class="result-header">
+        <div class="result-title">${d.groups.length} keyword groups for "${topic}"</div>
+        <div class="result-actions">
+          <button class="icon-btn" onclick="document.getElementById('tm-topic').value='${topic}';nav('topical',document.querySelectorAll('.nav-item')[4])">→ Build Topical Map</button>
+          <button class="icon-btn" onclick="copyTxt(${JSON.stringify(d.groups.map(g=>g.suggested_title).join('\n'))})">📋 Export Titles</button>
+        </div>
+      </div>
+      ${d.groups.map(g => `
+      <div class="cluster-group">
+        <div class="cluster-header">
+          <div>
+            <div class="cluster-title">${g.group_name}</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:3px">📝 ${g.suggested_title}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+            <span class="badge ${intentC[g.intent]||'b-gray'}">${g.intent}</span>
+            <span class="badge ${funnelC[g.funnel_stage]||'b-gray'}">${g.funnel_stage} Funnel</span>
+            <span class="badge b-purple">${g.article_type}</span>
+          </div>
+        </div>
+        <div class="cluster-body" style="background:var(--bg4);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);">
+          <div style="padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px">
+            <span style="font-size:11px;color:var(--t3);margin-right:4px;line-height:24px">🎯 Main:</span>
+            <span class="badge b-blue">${g.target_keyword}</span>
+            ${g.keywords.filter(k=>k!==g.target_keyword).map(k=>`<span class="badge b-gray">${k}</span>`).join('')}
+          </div>
+        </div>
+      </div>`).join('')}`;
+
+    markStep(3);
+    saveProject({ type: 'KW Grouping', title: topic + ' (' + d.groups.length + ' groups)', data: d, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('grp-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('grp-btn', '📦 Group Keywords');
+}
+
+// ══ MODULE 4: TOPICAL MAP ═════════════════════════════════════════════
+async function runTopical() {
+  const topic = document.getElementById('tm-topic').value.trim();
+  if (!topic) { toast('⚠️', 'Enter a topic'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('tm-btn', '⏳ Building...');
+  setLoading('tm-result', 'Building topical map for: ' + topic);
+  const depth = document.getElementById('tm-depth').value;
+  const aeo = document.getElementById('tm-aeo').value;
+  const link = document.getElementById('tm-link').value;
+  const [p, c] = depth.match(/\d+/g);
+  const prompt = `You are an SEO topical authority architect. Build a complete topical map for "${topic}".
+Structure: ${p} pillar pages, each with ${c} cluster articles. Link strategy: ${link}.
+
+Return ONLY valid JSON (no markdown):
+{
+  "topic": "${topic}",
+  "pillars": [
+    {
+      "title": "Pillar page title",
+      "slug": "pillar-url-slug",
+      "intent": "Informational/Commercial",
+      "word_count": 3000,
+      "priority": "P1/P2/P3",
+      "clusters": [
+        {
+          "title": "Cluster article title",
+          "slug": "cluster-url-slug",
+          "intent": "Informational/Commercial/Transactional",
+          "word_count": 1500,
+          "links_to": ["pillar-slug"],
+          "keyword": "target keyword"
+        }
+      ],
+      "aeo_questions": ["Question 1?", "Question 2?", "Question 3?"],
+      "internal_links_from": ["list of cluster slugs that link to this pillar"]
+    }
+  ]
+}`;
+  try {
+    const raw = await ai(prompt);
+    const d = parseJSON(raw);
+    const total = d.pillars.reduce((a, p) => a + p.clusters.length, 0);
+    const showAeo = aeo.startsWith('Yes');
+    let openState = {};
+
+    const render = () => {
+      document.getElementById('tm-result').innerHTML = `
+        <div class="result-header">
+          <div class="result-title">${d.pillars.length} pillars · ${total} clusters for "${d.topic}"</div>
+          <div class="result-actions">
+            <button class="icon-btn" onclick="copyTxt(${JSON.stringify(d.pillars.map(p=>p.title+'\n'+p.clusters.map(c=>'  - '+c.title).join('\n')).join('\n\n'))})">📋 Export Map</button>
+            <button class="icon-btn" onclick="copyTxt(${JSON.stringify(d.pillars.flatMap(p=>p.clusters).map(c=>c.title).join('\n'))})">📋 All Titles</button>
+          </div>
+        </div>
+        ${d.pillars.map((p, pi) => `
+        <div class="pillar-block">
+          <div class="pillar-head" onclick="togglePillar(${pi})">
+            <div>
+              <div class="pillar-name">🏛️ ${p.title}</div>
+              <div style="font-size:10px;color:var(--t3);margin-top:3px">${p.slug} · ${p.word_count} words · ${p.clusters.length} clusters · ${p.intent}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="badge ${p.priority==='P1'?'b-red':p.priority==='P2'?'b-amber':'b-gray'}">${p.priority}</span>
+              <span class="pillar-toggle" id="ptoggle-${pi}">${openState[pi]!==false?'▲':'▼'}</span>
+            </div>
+          </div>
+          <div id="pcluster-${pi}" style="display:${openState[pi]===false?'none':'block'}">
+            <div class="cluster-list">
+              ${p.clusters.map(c => `
+              <div class="cluster-item">
+                <div class="cluster-dot"></div>
+                <div style="flex:1">
+                  <div style="font-size:12px;color:var(--t1)">${c.title}</div>
+                  <div style="font-size:10px;color:var(--t4);margin-top:2px">${c.slug} · ${c.word_count}w · <span class="badge b-gray" style="font-size:9px">${c.intent}</span></div>
+                </div>
+                <button class="icon-btn" style="font-size:10px;padding:3px 8px" onclick="document.getElementById('art-kw').value='${c.keyword}';nav('writer',document.querySelectorAll('.nav-item')[6])">Write →</button>
+              </div>`).join('')}
+            </div>
+            ${showAeo && p.aeo_questions?.length ? `
+            <div class="aeo-block">
+              <div style="font-size:10px;color:var(--t3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em">❓ AEO Questions for AI Overviews</div>
+              ${p.aeo_questions.map(q => `<div class="aeo-q">❓ ${q}</div>`).join('')}
+            </div>` : ''}
+          </div>
+        </div>`).join('')}`;
+    };
+
+    window.togglePillar = (pi) => {
+      openState[pi] = openState[pi] === false ? true : false;
+      render();
+    };
+    render();
+    markStep(4);
+    saveProject({ type: 'Topical Map', title: topic + ' (' + total + ' articles)', data: d, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('tm-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('tm-btn', '🗺️ Build Topical Map');
+}
+
+// ══ MODULE 5: COMPETITOR ANALYSIS ════════════════════════════════════
+async function runCompetitor() {
+  const kw = document.getElementById('comp-kw').value.trim();
+  const niche = document.getElementById('comp-niche').value.trim() || kw;
+  if (!kw) { toast('⚠️', 'Enter a target keyword'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('comp-btn', '⏳ Analyzing...');
+  setLoading('comp-result', 'Analyzing top competitors for: ' + kw, 'Extracting titles, metas, gaps...');
+  const depth = document.getElementById('comp-depth').value;
+  const num = depth.includes('10') ? 10 : 5;
+  const prompt = `You are an expert SEO competitor analyst. Analyze the top ${num} competitor pages for the keyword: "${kw}" in the niche: "${niche}".
+
+Return ONLY valid JSON (no markdown):
+{
+  "keyword": "${kw}",
+  "competitors": [
+    {
+      "rank": 1,
+      "url": "https://example.com/page-url",
+      "domain": "example.com",
+      "da_estimate": 45,
+      "title": "Their exact page title",
+      "meta_description": "Their meta description",
+      "h1": "Their H1 tag",
+      "word_count": 2400,
+      "content_structure": ["Introduction", "Section 1 name", "Section 2 name", "FAQ", "Conclusion"],
+      "strengths": ["What they do well 1", "Strength 2"],
+      "weaknesses": ["Gap 1 they missed", "Gap 2 they missed"],
+      "backlinks_est": "50-100"
+    }
+  ],
+  "common_title_pattern": "Pattern used in top titles",
+  "common_meta_pattern": "Pattern in meta descriptions",
+  "content_gaps": ["Topic/angle NOT covered by any competitor 1", "Gap 2", "Gap 3", "Gap 4", "Gap 5"],
+  "winning_strategy": "How to beat all these competitors — specific paragraph",
+  "recommended_title": "Your optimized title to beat them all",
+  "recommended_meta": "Your optimized meta description"
+}`;
+  try {
+    const raw = await ai(prompt, 'You are an expert SEO competitor analyst with 10 years of experience.', 4000);
+    const d = parseJSON(raw);
+
+    document.getElementById('comp-result').innerHTML = `
+      <div class="result-header">
+        <div class="result-title">Top ${d.competitors?.length||0} Competitors for "${d.keyword}"</div>
+        <div class="result-actions">
+          <button class="icon-btn" onclick="document.getElementById('art-gaps').value=${JSON.stringify((d.content_gaps||[]).join('\n'))};document.getElementById('art-kw').value='${kw}';nav('writer',document.querySelectorAll('.nav-item')[6])">→ Write Article</button>
+          <button class="icon-btn" onclick="copyTxt(${JSON.stringify((d.content_gaps||[]).join('\n'))})">📋 Copy Gaps</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+        <div class="card-sm">
+          <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">✅ Recommended Title</div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;line-height:1.4">${d.recommended_title||''}</div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">✅ Recommended Meta</div>
+          <div style="font-size:12px;color:var(--t2);line-height:1.5">${d.recommended_meta||''}</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <div class="section-label">💡 Content Gaps (What Competitors Missed)</div>
+        <div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:14px">
+          ${(d.content_gaps||[]).map((g,i) => `<div class="gap-item"><span style="background:var(--amber-g);color:var(--amber);padding:1px 6px;border-radius:3px;font-size:9px;font-weight:700">${i+1}</span>${g}</div>`).join('')}
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <div class="section-label">🏆 Winning Strategy</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.7;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:14px">${d.winning_strategy||''}</div>
+      </div>
+
+      <div class="section-label">🔬 Competitor Details</div>
+      ${(d.competitors||[]).map(c => `
+      <div class="comp-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <span style="font-family:var(--font-head);font-size:12px;color:var(--t3)">Rank #${c.rank}</span>
+          <div style="display:flex;gap:6px"><span class="badge b-blue">DA ~${c.da_estimate}</span><span class="badge b-gray">${c.word_count}w</span><span class="badge b-amber">BL: ${c.backlinks_est}</span></div>
+        </div>
+        <div class="comp-url">${c.url}</div>
+        <div class="comp-title">${c.title}</div>
+        <div style="font-size:11px;color:var(--t3);margin-bottom:6px;line-height:1.5">${c.meta_description}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+          ${(c.content_structure||[]).map(s=>`<span class="badge b-gray">${s}</span>`).join('')}
+        </div>
+        <div class="comp-gaps">
+          ${(c.weaknesses||[]).map(w=>`<div class="gap-item"><span style="color:var(--amber);margin-right:4px">⚠️</span>${w}</div>`).join('')}
+        </div>
+      </div>`).join('')}`;
+
+    markStep(5);
+    saveProject({ type: 'Competitor Analysis', title: kw, data: d, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('comp-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('comp-btn', '🔬 Analyze Competitors');
+}
+
+// ══ MODULE 6: ARTICLE WRITER ══════════════════════════════════════════
+async function runWriter() {
+  const kw = document.getElementById('art-kw').value.trim();
+  if (!kw) { toast('⚠️', 'Enter a target keyword'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('art-btn', '⏳ Writing...');
+  setLoading('art-result', 'Writing full article for: ' + kw, 'This may take 30-60 seconds...');
+  const type = document.getElementById('art-type').value;
+  const words = document.getElementById('art-words').value;
+  const gaps = document.getElementById('art-gaps').value.trim();
+  const links = document.getElementById('art-links').value.trim();
+  const author = document.getElementById('art-author').value.trim() || 'Expert Author';
+  const internalLinks = links ? links.split(',').map(l => l.trim()).filter(Boolean) : [];
+
+  const sys = `You are a senior content writer with 10+ years of SEO experience. Writing rules:
+BURSTINESS: Mix 5-word and 30-word sentences randomly. Never write 3 sentences of similar length in a row.
+BANNED WORDS: Never use — "In conclusion", "Moreover", "Furthermore", "Dive into", "Game-changer", "Leverage", "Unlock", "Seamlessly", "Robust", "In today's digital landscape", "It's worth noting".
+EEAT: Use first-person ("I found", "In my experience", "I tested"). Add specific numbers, dates, scenarios.
+HOOK: Start with a bold claim or surprising fact, NOT a generic introduction paragraph.
+CONTRADICTIONS: Challenge one popular belief in the niche.
+FORMAT: Use proper HTML tags: h1, h2, h3, p, ul, ol, li, table, blockquote, strong, em. No divs, no classes.`;
+
+  const linkInstructions = internalLinks.length > 0
+    ? `\nINTERNAL LINKS: Naturally include these internal links in the article body using relevant anchor texts — NOT just the URL, create descriptive anchor text:\n${internalLinks.map(l => '- ' + l).join('\n')}`
+    : '';
+
+  const gapInstructions = gaps
+    ? `\nCONTENT GAPS TO FILL (from competitor analysis — MUST cover these angles):\n${gaps}`
+    : '';
+
+  const prompt = `Write a ${words} ${type} article targeting the keyword: "${kw}"
+Author: ${author}
+${gapInstructions}
+${linkInstructions}
+
+SEO Requirements:
+- H1 must contain "${kw}" naturally near the beginning
+- Use "${kw}" in first paragraph, 2-3 H2 subheadings, naturally throughout
+- Include LSI/related keywords naturally (not forced)
+- Add a comparison table if it makes sense for this topic
+- Include FAQ section (4-5 questions) — optimize for AI Overviews (AEO)
+- Mention specific stats, studies, or numbers (even if estimated)
+- End article with a practical action-focused paragraph
+- After the article, add on a new line: META_TITLE: [your 60-char title]
+- After that add: META_DESC: [your 155-char meta description]
+
+The article MUST be specifically about "${kw}" — accurate, research-level content.`;
+
+  try {
+    const raw = await ai(prompt, sys, 5000);
+
+    let content = raw;
+    let metaTitle = '', metaDesc = '';
+    const mtMatch = raw.match(/META_TITLE:\s*(.+?)(?:\n|$)/);
+    const mdMatch = raw.match(/META_DESC:\s*(.+?)(?:\n|$)/);
+    if (mtMatch) { metaTitle = mtMatch[1].trim(); content = content.replace(/META_TITLE:.*?\n?/, ''); }
+    if (mdMatch) { metaDesc = mdMatch[1].trim(); content = content.replace(/META_DESC:.*?\n?/, ''); }
+    content = content.trim();
+
+    const wc = content.replace(/<[^>]+>/g, '').split(/\s+/).length;
+
+    document.getElementById('art-result').innerHTML = `
+      <div class="result-header">
+        <div class="result-title">Article: "${kw}" — ~${wc} words</div>
+        <div class="result-actions">
+          <button class="icon-btn" onclick="copyTxt(${JSON.stringify(content)})">📋 Copy HTML</button>
+          <button class="icon-btn" onclick="copyTxt(${JSON.stringify(content.replace(/<[^>]+>/g,''))})">📋 Plain Text</button>
+        </div>
+      </div>
+      <div class="signals-row">
+        <span class="badge b-green">✅ EEAT Signals</span>
+        <span class="badge b-blue">📝 ${type}</span>
+        <span class="badge b-purple">🤖 Anti-AI Style</span>
+        <span class="badge b-amber">❓ FAQ Included</span>
+        ${internalLinks.length > 0 ? `<span class="badge b-cyan">🔗 ${internalLinks.length} Internal Links</span>` : ''}
+        ${gaps ? '<span class="badge b-green">💡 Gaps Filled</span>' : ''}
+      </div>
+      ${metaTitle || metaDesc ? `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        ${metaTitle ? `<div class="card-sm"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;margin-bottom:5px">SEO Title (${metaTitle.length} chars)</div><div style="font-size:12px;color:var(--t1);font-family:var(--mono)">${metaTitle}</div></div>` : ''}
+        ${metaDesc ? `<div class="card-sm"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;margin-bottom:5px">Meta Description (${metaDesc.length} chars)</div><div style="font-size:12px;color:var(--t2);font-family:var(--mono)">${metaDesc}</div></div>` : ''}
+      </div>` : ''}
+      <div class="article-wrap">${content}</div>`;
+
+    stats.articles++; saveStats(); markStep(6);
+    saveProject({ type: 'Article', title: kw, data: { content, metaTitle, metaDesc, wordCount: wc }, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('art-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('art-btn', '✍️ Write Article');
+}
+
+// ══ MODULE 7: ON-PAGE SEO ═════════════════════════════════════════════
+async function runOnPage() {
+  const kw = document.getElementById('op-kw').value.trim();
+  if (!kw) { toast('⚠️', 'Enter primary keyword'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('op-btn', '⏳ Generating...');
+  setLoading('op-result', 'Generating on-page SEO for: ' + kw);
+  const brand = document.getElementById('op-brand').value.trim() || 'YourSite';
+  const sec = document.getElementById('op-secondary').value.trim();
+  const type = document.getElementById('op-type').value;
+  const links = document.getElementById('op-links').value.trim();
+  const prompt = `You are an expert on-page SEO specialist. Generate complete on-page SEO for:
+Primary keyword: "${kw}" | Brand: "${brand}" | Page type: ${type} | Secondary: ${sec}
+Internal pages to link: ${links || 'none'}
+
+Return ONLY valid JSON (no markdown):
+{
+  "seo_title": "Under 60 chars, keyword at start",
+  "meta_description": "150-160 chars, keyword + CTA",
+  "url_slug": "clean-url-slug",
+  "h1": "H1 with keyword naturally",
+  "h2_tags": ["H2 #1 with keyword variation", "H2 #2", "H2 #3", "H2 #4", "H2 #5"],
+  "image_alt_texts": ["Alt text 1 with keyword", "Alt text 2", "Alt text 3"],
+  "schema_type": "Article/FAQPage/HowTo/BlogPosting",
+  "schema_markup": {"@context":"https://schema.org","@type":"Article","headline":"..."},
+  "internal_anchors": [
+    {"url": "/page-url", "anchor_text": "natural anchor text", "placement": "where to place in content"}
+  ],
+  "og_title": "Open Graph title",
+  "og_description": "OG description",
+  "twitter_title": "Twitter card title",
+  "canonical_url": "https://yoursite.com/${kw.toLowerCase().replace(/\s+/g,'-')}",
+  "focus_keyword_density": "1.5-2% recommended",
+  "lsi_keywords": ["lsi kw 1", "lsi kw 2", "lsi kw 3", "lsi kw 4", "lsi kw 5"],
+  "word_count_recommendation": "1500-2000 words for this keyword"
+}`;
+  try {
+    const raw = await ai(prompt);
+    const d = parseJSON(raw);
+    const fields = [
+      ['SEO Title', d.seo_title, d.seo_title?.length + ' chars', d.seo_title?.length <= 60 ? '✅' : '⚠️'],
+      ['Meta Description', d.meta_description, d.meta_description?.length + ' chars', d.meta_description?.length >= 140 && d.meta_description?.length <= 165 ? '✅' : '⚠️'],
+      ['URL Slug', d.url_slug, 'Clean URL', '✅'],
+      ['H1 Tag', d.h1, 'H1', '✅'],
+      ['OG Title', d.og_title, 'Social', '✅'],
+      ['Canonical URL', d.canonical_url, 'Canonical', '✅'],
+    ];
+
+    document.getElementById('op-result').innerHTML = `
+      <div class="result-header">
+        <div class="result-title">On-Page SEO for "${kw}"</div>
+        <button class="icon-btn" onclick="copyTxt(${JSON.stringify(Object.entries(d).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v):v)).join('\n'))})">📋 Export All</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+        <div>
+          ${fields.map(([label, val, note, status]) => `
+          <div class="meta-field">
+            <div class="meta-label">${label} <span style="color:var(--t4)">${note}</span> <span>${status}</span></div>
+            <div class="meta-val">${val||''}</div>
+          </div>`).join('')}
+        </div>
+        <div>
+          <div class="meta-field">
+            <div class="meta-label">H2 Tags (5 subheadings)</div>
+            <div class="meta-val">${(d.h2_tags||[]).map((h,i)=>`<div style="padding:3px 0;border-bottom:1px solid var(--border)">${i+1}. ${h}</div>`).join('')}</div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">LSI Keywords</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${(d.lsi_keywords||[]).map(k=>`<span class="badge b-blue">${k}</span>`).join('')}</div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Image Alt Texts</div>
+            <div class="meta-val">${(d.image_alt_texts||[]).map((a,i)=>`<div style="padding:2px 0">${i+1}. ${a}</div>`).join('')}</div>
+          </div>
+          <div class="meta-field">
+            <div class="meta-label">Internal Link Anchors</div>
+            <div class="meta-val">${(d.internal_anchors||[]).map(a=>`<div style="padding:3px 0;border-bottom:1px solid var(--border);font-size:11px"><span style="color:var(--acc)">${a.url}</span> → "${a.anchor_text}"</div>`).join('')}</div>
+          </div>
+        </div>
+      </div>
+      <div class="meta-field">
+        <div class="meta-label">Schema Markup (${d.schema_type})</div>
+        <div class="meta-val" style="font-size:11px;white-space:pre;overflow-x:auto">${JSON.stringify(d.schema_markup, null, 2)}</div>
+      </div>`;
+
+    saveProject({ type: 'On-Page SEO', title: kw, data: d, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('op-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('op-btn', '🏷️ Generate On-Page SEO');
+}
+
+// ══ MODULE 8: BACKLINK PROSPECTOR ════════════════════════════════════
+async function runBacklinks() {
+  const niche = document.getElementById('bl-niche').value.trim();
+  if (!niche) { toast('⚠️', 'Enter your niche'); return; }
+  if (!API_KEY) { toast('🔑', 'Connect API key on Dashboard'); return; }
+  disBtn('bl-btn', '⏳ Prospecting...');
+  setLoading('bl-result', 'Finding backlink opportunities for: ' + niche, 'Filtering DA40+, spam<10, active traffic...');
+  const da = document.getElementById('bl-da').value;
+  const types = document.getElementById('bl-types').value;
+  const spam = document.getElementById('bl-spam').value;
+  const comps = document.getElementById('bl-comps').value.trim();
+  const prompt = `You are an expert link building specialist. Find real backlink opportunities for the niche: "${niche}"
+Criteria: ${da} | Types: ${types} | Spam: ${spam}
+Competitor URLs to replicate from: ${comps || 'Generate based on niche'}
+
+Return ONLY valid JSON (no markdown):
+{
+  "niche": "${niche}",
+  "opportunities": [
+    {
+      "type": "Guest Post/Resource Page/Forum/Directory/Niche Blog/Podcast/Roundup",
+      "url": "https://real-looking-domain.com/relevant-page",
+      "domain": "domain.com",
+      "da_estimate": 55,
+      "traffic_estimate": "10K-50K/mo",
+      "spam_score": 3,
+      "relevance": "High/Medium",
+      "strategy": "Exact outreach strategy for this opportunity",
+      "email_template": "Brief email template to use",
+      "anchor_suggestions": ["anchor text 1", "anchor text 2"],
+      "difficulty": "Easy/Medium/Hard"
+    }
+  ],
+  "competitor_sources": [
+    {
+      "competitor": "competitor.com",
+      "backlink_source": "source.com/page",
+      "link_type": "Guest Post/Mention/Resource",
+      "how_to_replicate": "Exact steps to get same link"
+    }
+  ],
+  "quick_wins": ["Immediate action 1", "Quick win 2", "Easy opportunity 3"],
+  "summary": "Overall backlink strategy paragraph"
+}
+
+Generate 10-12 real, varied opportunities. Be specific to "${niche}" niche.`;
+  try {
+    const raw = await ai(prompt, 'You are an expert link building specialist with 10 years of experience.', 4000);
+    const d = parseJSON(raw);
+    const diffColors = { Easy:'b-green', Medium:'b-amber', Hard:'b-red' };
+    const relColors = { High:'b-green', Medium:'b-amber' };
+
+    document.getElementById('bl-result').innerHTML = `
+      <div class="result-header">
+        <div class="result-title">${d.opportunities?.length||0} opportunities for "${d.niche}"</div>
+        <div class="result-actions">
+          <button class="icon-btn" onclick="copyTxt(${JSON.stringify((d.opportunities||[]).map(o=>o.url+'\t'+o.da_estimate+'\t'+o.type+'\t'+o.strategy).join('\n'))})">📋 Export CSV</button>
+        </div>
+      </div>
+
+      ${d.quick_wins?.length ? `
+      <div style="background:var(--green-g);border:1px solid rgba(16,208,110,0.2);border-radius:var(--r);padding:14px;margin-bottom:16px">
+        <div style="font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;font-family:var(--font-head);font-weight:600">⚡ Quick Wins — Do These First</div>
+        ${d.quick_wins.map(w=>`<div style="font-size:12px;color:var(--t2);padding:3px 0;display:flex;align-items:center;gap:8px"><span style="color:var(--green)">→</span>${w}</div>`).join('')}
+      </div>` : ''}
+
+      <div class="section-label">🔗 Backlink Opportunities</div>
+      ${(d.opportunities||[]).map(o => `
+      <div class="bl-item">
+        <div class="bl-top">
+          <div>
+            <span class="badge ${relColors[o.relevance]||'b-gray'}" style="margin-bottom:5px">${o.type}</span>
+            <div class="bl-url">${o.url}</div>
+          </div>
+          <div class="bl-metrics">
+            <span class="badge b-blue">DA ${o.da_estimate}</span>
+            <span class="badge b-green">${o.traffic_estimate}</span>
+            <span class="badge ${o.spam_score<=5?'b-green':o.spam_score<=10?'b-amber':'b-red'}">Spam ${o.spam_score}</span>
+            <span class="badge ${diffColors[o.difficulty]||'b-gray'}">${o.difficulty}</span>
+          </div>
+        </div>
+        <div class="bl-action">${o.strategy}</div>
+        ${o.email_template ? `<div style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:10px;margin-top:8px;font-size:11px;color:var(--t3);font-family:var(--mono);line-height:1.6">${o.email_template}</div>` : ''}
+        ${o.anchor_suggestions?.length ? `<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:10px;color:var(--t4)">Anchors:</span>${o.anchor_suggestions.map(a=>`<span class="badge b-purple">${a}</span>`).join('')}</div>` : ''}
+      </div>`).join('')}
+
+      ${d.competitor_sources?.length ? `
+      <div style="margin-top:16px">
+        <div class="section-label">🔄 Competitor Link Replication</div>
+        ${d.competitor_sources.map(c => `
+        <div class="bl-item">
+          <div class="bl-top">
+            <div><div class="bl-url">${c.backlink_source}</div><div style="font-size:11px;color:var(--t4);margin-top:2px">From: ${c.competitor}</div></div>
+            <span class="badge b-cyan">${c.link_type}</span>
+          </div>
+          <div class="bl-action">${c.how_to_replicate}</div>
+        </div>`).join('')}
+      </div>` : ''}`;
+
+    stats.bl += (d.opportunities?.length || 0);
+    saveStats();
+    saveProject({ type: 'Backlinks', title: niche + ' (' + (d.opportunities?.length||0) + ' opps)', data: d, date: new Date().toLocaleDateString() });
+  } catch(e) {
+    document.getElementById('bl-result').innerHTML = `<div class="result-empty"><div class="result-empty-icon">❌</div><div class="result-empty-text">${e.message}</div></div>`;
+  }
+  enBtn('bl-btn', '🔗 Find Opportunities');
+}
+
+// ══ MODULE 9: SHEET EXPORT ════════════════════════════════════════════
+function runSheet() {
+  const t = document.getElementById('sh-title').value || 'Article Title';
+  const s = document.getElementById('sh-slug').value || 'url-slug';
+  const d = document.getElementById('sh-desc').value || 'Meta description';
+  const c = document.getElementById('sh-cat').value || 'General';
+  const k = document.getElementById('sh-kw').value || 'keyword';
+  const sec = document.getElementById('sh-sec').value || '';
+  const alt = document.getElementById('sh-alt').value || '';
+  const st = document.getElementById('sh-status').value;
+  const lnk = document.getElementById('sh-links').value || '';
+  const today = new Date().toISOString().split('T')[0];
+  const cols = [t, s, d, c, k, sec, alt, st, lnk, today];
+  const row = cols.join('\t');
+  document.getElementById('sh-result').innerHTML = `
+    <div class="result-header" style="margin-top:0">
+      <div class="result-title">✅ Sheet Row Ready</div>
+      <button class="icon-btn" onclick="navigator.clipboard.writeText(${JSON.stringify(row)});toast('📋','Row copied!')">📋 Copy Row</button>
+    </div>
+    <div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-family:var(--mono);font-size:11px;color:var(--acc);overflow-x:auto;white-space:nowrap;margin-bottom:10px">
+      ${cols.join(' <span style="color:var(--t4)">|</span> ')}
+    </div>
+    <div style="font-size:11px;color:var(--t4)">Columns: Title | Slug | Meta Desc | Category | Focus KW | Secondary KWs | Alt Text | Status | Internal Links | Date</div>`;
+  toast('✅', 'Sheet row generated!');
+}
+
+// ══ SAVED PROJECTS ════════════════════════════════════════════════════
+function saveProject(p) {
+  saved.unshift(p);
+  if (saved.length > 30) saved = saved.slice(0, 30);
+  localStorage.setItem('seo_ap_saved', JSON.stringify(saved));
+  renderSaved();
+}
+
+function renderSaved() {
+  const el = document.getElementById('saved-list');
+  if (!saved.length) {
+    el.innerHTML = '<div style="text-align:center;padding:40px;color:var(--t4);font-size:13px">No saved projects yet. Use any module and results auto-save here.</div>';
+    return;
+  }
+  const typeIcons = { 'Niche Analysis':'🎯','Keyword Research':'🔍','KW Grouping':'📦','Topical Map':'🗺️','Competitor Analysis':'🔬','Article':'✍️','On-Page SEO':'🏷️','Backlinks':'🔗' };
+  const typeColors = { 'Niche Analysis':'b-blue','Keyword Research':'b-green','KW Grouping':'b-purple','Topical Map':'b-cyan','Competitor Analysis':'b-amber','Article':'b-blue','On-Page SEO':'b-green','Backlinks':'b-purple' };
+  el.innerHTML = saved.map((p, i) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:20px">${typeIcons[p.type]||'📄'}</span>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500">${p.title}</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:3px">
+            <span class="badge ${typeColors[p.type]||'b-gray'}">${p.type}</span>
+            <span style="font-size:11px;color:var(--t4)">${p.date}</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="icon-btn" onclick="copyTxt(${JSON.stringify(JSON.stringify(p.data, null, 2))})">📋 Export</button>
+        <button class="icon-btn" style="color:var(--red)" onclick="deleteProject(${i})">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function deleteProject(i) {
+  saved.splice(i, 1);
+  localStorage.setItem('seo_ap_saved', JSON.stringify(saved));
+  renderSaved();
+}
+
+function clearSaved() {
+  if (confirm('Delete all saved projects?')) {
+    saved = [];
+    localStorage.setItem('seo_ap_saved', JSON.stringify(saved));
+    renderSaved();
+    toast('🗑', 'All projects cleared');
+  }
+}
+</script>
+</body>
+</html>
